@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bxydsb3ub7npf"]
+
+[ext_resource type="Texture2D" uid="uid://b2ka4u17n5u1x" path="res://icon.svg" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://c2wqpyj7f845f" path="res://damagetaken.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://c5it5n5cqrw3a" path="res://color_rect.gd" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://dop21qjw5bhdm" path="res://player_2.gd" id="4_1bvp3"]
+
+[node name="main" type="Node2D" unique_id=1215954403]
+
+[node name="Player" type="Player" parent="." unique_id=1190888831]
+position = Vector2(240, 360)
+texture = ExtResource("1_ig7tw")
+
+[node name="Marker2D" type="Marker2D" parent="Player" unique_id=2006391107]
+
+[node name="damagetaken" type="Button" parent="." unique_id=407794590]
+offset_left = 53.0
+offset_top = 31.0
+offset_right = 161.0
+offset_bottom = 39.0
+text = "damage player"
+script = ExtResource("2_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2087739875]
+offset_left = 17.0
+offset_top = 78.0
+offset_right = 317.0
+offset_bottom = 108.0
+color = Color(0.8156863, 0.078431375, 0.13725491, 1)
+script = ExtResource("3_h2yge")
+
+[node name="Player2" type="Player" parent="." unique_id=1188392054]
+script = ExtResource("4_1bvp3")
+
+[connection signal="health_changed" from="Player" to="ColorRect" method="_on_player_health_changed"]
+[connection signal="health_changed" from="Player" to="Player2" method="_on_player_health_changed"]
+[connection signal="pressed" from="damagetaken" to="damagetaken" method="_on_pressed"]
